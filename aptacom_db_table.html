@@ -2,201 +2,121 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>AptaCom DB</title>
-    <link rel="icon" type="image/x-icon" href="/assets/aptacom_icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AptaCom - Database</title>
     <meta name="author" content="rpgv">
-    <meta content="Searchable simple HTML database">
-    <style>
-        .head_cont {
-            padding: 10px;
-        }
-
-        .aptacom-title {
-            background-color: #90e6e9;
-            border-radius: 18px;
-            padding: 5px;
-            text-align: center;
-        }
-
-        body {
-            color: #2c3e50;
-            line-height: 1.6;
-            padding: 20px;
-            margin-top: 20px;
-            position: relative;
-            background-color: #000000;
-        }
-
-        /* Hamburger Menu Styles */
-        .hamburger-menu {
-            position: fixed;
-            top: 39px;
-            right: 25px;
-            z-index: 10000;
-        }
-
-        .hamburger-icon {
-            width: 40px;
-            height: 40px;
-            background-color: rgb(238, 166, 166);
-            border: 2px solid black;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 2px;
-            padding: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger-icon:hover {
-            background-color: rgb(209, 45, 45);
-        }
-
-        .hamburger-icon span {
-            width: 19px;
-            height: 6px;
-            background-color: black;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger-icon.active span:nth-child(1) {
-            transform: rotate(45deg) translateY(-1px);
-        }
-
-        .hamburger-icon.active span:nth-child(2) {
-            transform: rotate(-45deg) translateY(1px);
-        }
-
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            right: -300px;
-            width: 250px;
-            height: 100vh;
-            background-color: rgba(153, 236, 250, 0.98);
-            border-left: 3px solid black;
-            transition: right 0.3s ease;
-            z-index: 9999;
-            padding: 80px 20px 20px 20px;
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .menu-overlay.active {
-            right: 0;
-        }
-
-        .menu-overlay a {
-            display: block;
-            background-color: rgb(226, 174, 174);
-            border: 1px solid black;
-            color: rgb(0, 0, 0);
-            padding: 15px 20px;
-            text-align: center;
-            text-decoration: none;
-            font-size: 14px;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-
-        .menu-overlay a:hover {
-            background-color: rgb(255, 180, 180);
-            transform: translateX(-5px);
-        }
-    </style>
-    <!-- Bootstrap core CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"
-        integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css">
+    <meta name="description" content="Searchable aptamer database">
+    <link rel="icon" type="image/png" href="assets/aptacom_icon.png">
+    <link rel="stylesheet" href="css/aptacom.css">
 </head>
 
 <body>
-    <!-- Hamburger Menu -->
-    <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-        </div>
-    </div>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AptaCom</a>
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav">
+            <a href="index.html">Home</a>
+            <a href="aptacom_db_table.html" aria-current="page">Database</a>
+            <a href="stats.html">Stats</a>
+            <a href="https://github.com/rpgv/AptaCom" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://rpgv.github.io/" target="_blank" rel="noopener">About me</a>
+        </nav>
+    </header>
 
-    <div class="menu-overlay" id="menuOverlay">
-        <br>
-        <a href="index.html">Home</a>
-        <a href="aptacom_db_table.html">Database</a>
-        <a href="stats.html">Stats</a>
-        <a href="https://github.com/rpgv/AptaCom" target="_blank">Github</a>
-        <a href="https://rpgv.github.io/" target="_blank">About me</a>
-    </div>
-
-    <div class="container-fluid">
-        <main class="row">
-            <div class="col">
-                <div class="head_cont">
-                    <br>
-                    <h1 class="aptacom-title">AptaCom DB</h1>
+    <main class="wide">
+        <div class="page-head">
+            <div>
+                <h1>Database</h1>
+                <div class="prose">
+                    <p>Long text is shortened. Use the + button to open a row in full.</p>
                 </div>
-                <br>
-                <div id="table-container"></div>
             </div>
-        </main>
-        <footer class="row">
-            <div class="col">
-                <hr>
-                <p class="text-right"><a href="https://github.com/derekeder/csv-to-html-table">Powered by: CSV to HTML
-                        Table</a> by
-                    <a href="http://derekeder.com">Derek
-                        Eder</a>
-                </p>
-            </div>
-        </footer>
-    </div>
+            <a class="btn" href="Database/AptaCom03.csv" download>Download as CSV</a>
+        </div>
+
+        <p class="table-status" id="table-status" role="status">Loading the database…</p>
+        <div id="table-container"></div>
+    </main>
+
+    <footer class="site-footer">
+        <span>AptaCom, an open aptamer database</span>
+        <span>Powered by <a href="https://github.com/derekeder/csv-to-html-table">CSV to HTML Table</a> by
+            <a href="http://derekeder.com">Derek Eder</a></span>
+        <a href="https://github.com/rpgv/AptaCom" target="_blank" rel="noopener">Source on GitHub</a>
+    </footer>
+
+    <script src="js/site.js"></script>
     <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.2.1/js/bootstrap.bundle.min.js"></script>
     <script src="js/jquery.csv.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js"></script>
     <script src="js/csv_to_html_table.js"></script>
 
     <script>
-        function toggleMenu() {
-            const menuOverlay = document.getElementById('menuOverlay');
-            const hamburgerIcon = document.querySelector('.hamburger-icon');
-
-            menuOverlay.classList.toggle('active');
-            hamburgerIcon.classList.toggle('active');
+        function escape_html(text) {
+            return $('<i>').text(text).html().replace(/"/g, '&quot;');
         }
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function (event) {
-            const menuOverlay = document.getElementById('menuOverlay');
-            const hamburgerMenu = document.querySelector('.hamburger-menu');
-
-            if (!hamburgerMenu.contains(event.target) && !menuOverlay.contains(event.target)) {
-                menuOverlay.classList.remove('active');
-                document.querySelector('.hamburger-icon').classList.remove('active');
-            }
-        });
+        // Cells are shortened to two lines until their row is opened
+        function clip(extra_class) {
+            return function (text) {
+                return text ? '<div class="clip ' + extra_class + '">' + escape_html(text) + '</div>' : '';
+            };
+        }
 
         function format_link(link) {
-            if (link)
-                return "<a href='" + link + "' target='_blank'>" + link + "</a>";
-            else return "";
+            if (!link) return '';
+            const label = link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+            return '<a class="clip" href="' + escape_html(link) + '" target="_blank" rel="noopener">' +
+                escape_html(label) + '</a>';
         }
+
+        function format_index(index) {
+            return '<button type="button" class="row-toggle" aria-expanded="false" title="Show full row">' +
+                escape_html(index) + '</button>';
+        }
+
+        const $status = $('#table-status');
+
+        $('#table-container')
+            .on('init.dt', function () { $status.prop('hidden', true); })
+            .on('click', '.row-toggle', function () {
+                const open = $(this).closest('tr').toggleClass('is-open').hasClass('is-open');
+                $(this).attr({ 'aria-expanded': open, title: open ? 'Shorten row' : 'Show full row' });
+            });
+
+        $(document).ajaxError(function () {
+            $status.text('The database could not be loaded. Reload the page, or download the CSV instead.');
+        });
 
         CsvToHtmlTable.init({
             csv_path: "Database/AptaCom03.csv",
             element: 'table-container',
-            allow_download: true,
+            allow_download: false, // the download button is in the page heading
             csv_options: { separator: ',', delimiter: '"' },
-            datatables_options: { "paging": true },
-            custom_formatting: [[6, format_link]] //execute the function on the 4th column of every row
+            datatables_options: {
+                paging: true,
+                autoWidth: false,
+                dom: '<"dt-bar"fl><"dt-scroll"t><"dt-bar"ip>',
+                language: { search: 'Search', lengthMenu: 'Rows per page _MENU_' },
+                columns: [
+                    'Entry', 'Reference', 'Aptamer chemistry', 'Aptamer name', 'Target name', 'Aptamer sequence',
+                    'Origin', 'Target chemistry', 'External ID', 'Target sequence', 'Affinity'
+                ].map(function (title) { return { title: title }; })
+            },
+            // [column index, function applied to every cell in that column]
+            custom_formatting: [
+                [0, format_index],
+                [1, clip('long')],
+                [3, clip('')],
+                [4, clip('')],
+                [5, clip('seq')],
+                [6, format_link],
+                [9, clip('seq')],
+                [10, clip('')]
+            ]
         });
     </script>
 </body>

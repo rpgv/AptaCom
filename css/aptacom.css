@@ -1,0 +1,792 @@
+/* AptaCom: shared styles for every page.
+   Black base, red and blue taken from the logo, no rounded corners. */
+
+@font-face {
+    font-family: 'Archivo';
+    src: url('../assets/fonts/archivo.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../assets/fonts/ibm-plex-mono.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --black: #000000;
+    --panel: #0c0e11;
+    --panel-raised: #15181d;
+    --line: #262b32;
+    --line-strong: #4a525d;
+    --text: #f3f5f7;
+    --muted: #a0a9b4;
+    --red: #ff3131;
+    --blue: #0cc0df;
+    /* Slightly deeper steps for large chart fills (read by stats.html) */
+    --chart-red: #e5302f;
+    --chart-blue: #0e9fbc;
+
+    --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
+    --gutter: clamp(16px, 3vw, 40px);
+    --header-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+html {
+    color-scheme: dark;
+    background: var(--black);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--black);
+    color: var(--text);
+    font: 400 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 64px;
+}
+
+main.wide {
+    max-width: none;
+}
+
+h1,
+h2,
+p,
+figure {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    font-stretch: 108%;
+    line-height: 1.25;
+}
+
+a {
+    color: var(--blue);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.prose {
+    max-width: 65ch;
+    color: var(--muted);
+}
+
+.prose p + p {
+    margin-top: 1em;
+}
+
+.prose b,
+.prose strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* Header and navigation ------------------------------------------------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding: 0 var(--gutter);
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    text-decoration: none;
+}
+
+/* The icon has wide black margins; crop to the mark itself */
+.brand-mark {
+    width: 44px;
+    height: 36px;
+    background: url('../assets/aptacom_icon.png') 50% 52% / 108px auto no-repeat;
+}
+
+.site-nav {
+    display: flex;
+}
+
+.site-nav a {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 var(--red);
+    transition: color 0.15s, box-shadow 0.15s;
+}
+
+.site-nav a:hover {
+    color: var(--text);
+    box-shadow: inset 0 -3px 0 var(--line-strong);
+}
+
+.site-nav a[aria-current='page'] {
+    color: var(--text);
+    box-shadow: inset 0 -3px 0 var(--red);
+}
+
+.site-nav a:focus-visible {
+    outline-offset: -4px;
+}
+
+.menu-toggle {
+    display: none;
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--black);
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 6px auto;
+    background: var(--text);
+    transition: transform 0.2s;
+}
+
+.menu-toggle[aria-expanded='true'] {
+    border-color: var(--red);
+}
+
+.menu-toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+    font: 600 0.9375rem/1 var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.btn-primary {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--black);
+}
+
+.btn-primary:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--black);
+}
+
+/* Page heading (database, stats) ----------------------------------------- */
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+    padding: 40px 0 28px;
+}
+
+.page-head .prose {
+    margin-top: 12px;
+}
+
+/* Home ------------------------------------------------------------------- */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+    padding: 40px 0;
+}
+
+.hero .prose {
+    margin-top: 24px;
+    font-size: 1.125rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.viewer {
+    border: 1px solid var(--line);
+    background: var(--black);
+}
+
+#jsmolApplet {
+    height: clamp(320px, 62vh, 620px);
+    background: var(--black);
+    /* keep the JSmol canvas below the sticky header */
+    position: relative;
+    isolation: isolate;
+}
+
+#jsmolApplet .viewer-fallback {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sequence {
+    display: grid;
+    grid-template-columns: repeat(25, 1fr);
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 400 clamp(0.625rem, 1.1vw, 0.875rem)/1 var(--mono);
+    text-align: center;
+}
+
+.sequence li {
+    padding: 9px 0;
+    color: var(--black);
+    background: var(--blue);
+}
+
+.sequence .purine {
+    background: var(--red);
+}
+
+.viewer figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 12px 16px;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.key::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--blue);
+}
+
+.key + .key {
+    margin-left: 16px;
+}
+
+.key.purine::before {
+    background: var(--red);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px clamp(28px, 4vw, 64px);
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Stats ------------------------------------------------------------------ */
+
+/* The docking render sits on pure black, so it blends into the page */
+.page-head.with-render {
+    min-height: 260px;
+    background: url('../assets/aptamer.png') calc(100% + 180px) 38% / 760px auto no-repeat;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+}
+
+.tiles > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 22px 24px;
+    background: var(--panel);
+}
+
+.tiles dt {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.tiles dd {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    font-stretch: 108%;
+    line-height: 1.15;
+}
+
+.panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.panel {
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.panel .note {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.panel .prose {
+    margin-top: 16px;
+}
+
+.chart {
+    position: relative;
+    height: 220px;
+    margin-top: 16px;
+}
+
+/* Database table --------------------------------------------------------- */
+
+.table-status {
+    padding: 48px 24px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    text-align: center;
+}
+
+.table-status[hidden] {
+    display: none;
+}
+
+/* Hide the raw 4,000-row table until DataTables has paginated it */
+#table-container > table {
+    display: none;
+}
+
+.dt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.dt-bar label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dt-bar input,
+.dt-bar select {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--black);
+    color: var(--text);
+    font: 400 1rem var(--sans);
+}
+
+.dt-bar input {
+    width: min(380px, 60vw);
+}
+
+.dt-bar input:focus,
+.dt-bar select:focus {
+    border-color: var(--blue);
+    outline: 1px solid var(--blue);
+    outline-offset: 0;
+}
+
+.dt-scroll {
+    /* fits a 10-row page on a laptop; longer pages scroll under the fixed column headings */
+    max-height: max(420px, calc(100vh - 150px));
+    overflow: auto;
+    border: solid var(--line);
+    border-width: 0 1px;
+    scrollbar-color: var(--line-strong) var(--panel);
+}
+
+table.dataTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+table.dataTable th,
+table.dataTable td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+table.dataTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-right: 30px;
+    background: var(--panel-raised);
+    border-bottom: 1px solid var(--line-strong);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+table.dataTable thead th:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Sort direction: a small triangle, filled red on the active column */
+table.dataTable thead th::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    border: solid transparent;
+    border-width: 0 4px 6px;
+    border-bottom-color: var(--line-strong);
+    transform: translateY(-50%);
+}
+
+table.dataTable thead th.sorting_asc::after {
+    border-bottom-color: var(--red);
+}
+
+table.dataTable thead th.sorting_desc::after {
+    border-bottom-color: var(--red);
+    transform: translateY(-50%) rotate(180deg);
+}
+
+table.dataTable tbody tr:hover td,
+table.dataTable tbody tr.is-open td {
+    background: var(--panel);
+}
+
+.clip {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    width: max-content;
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+.clip.long {
+    max-width: 300px;
+}
+
+.clip.seq {
+    max-width: 260px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+}
+
+.is-open .clip {
+    display: block;
+}
+
+.row-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.row-toggle::before {
+    content: '+';
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    line-height: 19px;
+    text-align: center;
+}
+
+.row-toggle:hover::before {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.is-open .row-toggle::before {
+    content: '\2212';
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.dataTables_empty {
+    padding: 48px 16px !important;
+    color: var(--muted);
+    text-align: center !important;
+}
+
+.dataTables_paginate,
+.dataTables_paginate span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.paginate_button,
+.dataTables_paginate .ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+}
+
+.paginate_button {
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.paginate_button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.paginate_button.current {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--black);
+    font-weight: 600;
+}
+
+.paginate_button.disabled {
+    border-color: var(--line);
+    color: var(--line-strong);
+    cursor: default;
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding: 24px var(--gutter);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.site-footer a {
+    color: var(--text);
+}
+
+.site-footer a:hover {
+    color: var(--blue);
+}
+
+/* Smaller screens -------------------------------------------------------- */
+
+@media (max-width: 960px) {
+    .hero,
+    .split,
+    .panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #jsmolApplet {
+        height: 420px;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--black);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line-strong);
+    }
+
+    .site-nav.is-open {
+        display: flex;
+    }
+
+    .site-nav a {
+        min-height: 52px;
+        padding: 0 var(--gutter);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .site-nav a:hover {
+        box-shadow: inset 4px 0 0 var(--line-strong);
+    }
+
+    .site-nav a[aria-current='page'] {
+        box-shadow: inset 4px 0 0 var(--red);
+    }
+
+    .hero {
+        padding-top: 32px;
+    }
+
+    #jsmolApplet {
+        height: 320px;
+    }
+
+    /* Put the render above the title instead of behind it */
+    .page-head.with-render {
+        padding-top: 248px;
+        background-position: 50% 16px;
+        background-size: 370px auto;
+    }
+
+    .tiles > div,
+    .panel {
+        padding: 18px;
+    }
+
+    .dt-scroll {
+        max-height: none;
+    }
+
+    /* Previous, current page, Next */
+    .dataTables_paginate span .paginate_button:not(.current),
+    .dataTables_paginate .ellipsis {
+        display: none;
+    }
+
+    .dt-bar .dataTables_filter,
+    .dt-bar .dataTables_filter label {
+        width: 100%;
+    }
+
+    .dt-bar input {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
