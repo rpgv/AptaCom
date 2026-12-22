@@ -2,266 +2,105 @@
 <html lang="en">
 
 <head>
-    <title>AptaCom</title>
-    <link rel="icon" type="image/x-icon" href="/assets/aptacom_icon.png">
     <meta charset="UTF-8">
-    <style>
-        * {
-            margin: 0;
-            padding: 5px;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-
-        body {
-            color: #2c3e50;
-            line-height: 1.6;
-            padding: 20px;
-            margin-top: 20px;
-            position: relative;
-            background-color: #000000;
-        }
-
-        header {
-            background-color: rgba(153, 236, 250, 0.95);
-            padding: 10px;
-            text-align: center;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            color: #2c3e50;
-            font-size: 1.5em;
-            margin: 0;
-            padding: 10px;
-        }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: 30% 70%;
-            gap: 20px;
-            margin: 20px 0;
-        }
-
-        .description-column {
-            background-color: rgba(153, 236, 250, 0.9);
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .description-column h2 {
-            color: #2c3e50;
-            font-size: 1.3em;
-            margin-bottom: 5px;
-            border-bottom: 1px solid #2c3e50;
-            padding-bottom: 5px;
-        }
-
-        .description-column p {
-            color: #2c3e50;
-            font-size: 0.9em;
-            line-height: 1.6;
-            margin-bottom: 5px;
-        }
-
-        .jsmol-column {
-            background-color: rgba(153, 236, 250, 0.9);
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            min-height: 600px;
-            position: relative;
-            isolation: isolate;
-        }
-
-        #jsmolApplet {
-            width: 100%;
-            height: 500px;
-            border: 2px solid #2c3e50;
-            border-radius: 10px;
-            background-color: #000000;
-        }
-
-        @media (max-width: 768px) {
-            .grid-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Hamburger Menu Styles */
-        .hamburger-menu {
-            position: fixed;
-            top: 40px;
-            right: 20px;
-            z-index: 10000;
-        }
-
-        .hamburger-icon {
-            width: 40px;
-            height: 40px;
-            background-color: rgb(238, 166, 166);
-            border: 2px solid black;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 2px;
-            padding: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger-icon:hover {
-            background-color: rgb(209, 45, 45);
-        }
-
-        .hamburger-icon span {
-            width: 25px;
-            height: 2px;
-            padding: 4px;
-            background-color: black;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger-icon.active span:nth-child(1) {
-            transform: rotate(45deg) translateY(-1px);
-        }
-
-
-
-        .hamburger-icon.active span:nth-child(2) {
-            transform: rotate(-45deg) translateY(1px);
-        }
-
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            right: -300px;
-            width: 250px;
-            height: 100vh;
-            background-color: rgba(153, 236, 250, 0.98);
-            border-left: 3px solid black;
-            transition: right 0.3s ease;
-            z-index: 9999;
-            padding: 80px 20px 20px 20px;
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .menu-overlay.active {
-            right: 0;
-        }
-
-        .menu-overlay a {
-            display: block;
-            background-color: rgb(226, 174, 174);
-            border: 1px solid black;
-            color: rgb(0, 0, 0);
-            padding: 15px 20px;
-            text-align: center;
-            text-decoration: none;
-            font-size: 14px;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-
-        .menu-overlay a:hover {
-            background-color: rgb(255, 180, 180);
-            transform: translateX(-5px);
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AptaCom</title>
+    <link rel="icon" type="image/png" href="assets/aptacom_icon.png">
+    <link rel="stylesheet" href="css/aptacom.css">
 </head>
 
 <body>
-    <!-- Hamburger Menu -->
-    <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-        </div>
-    </div>
-
-    <div class="menu-overlay" id="menuOverlay">
-        <br>
-        <a href="index.html">Home</a>
-        <a href="aptacom_db_table.html">Database</a>
-        <a href="stats.html">Stats</a>
-        <a href="https://github.com/rpgv/AptaCom" target="_blank">Github</a>
-        <a href="https://rpgv.github.io/" target="_blank">About me</a>
-    </div>
-
-    <header>
-        <h1>AptaCom - Bridging Aptamer Information</h1>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AptaCom</a>
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="aptacom_db_table.html">Database</a>
+            <a href="stats.html">Stats</a>
+            <a href="https://github.com/rpgv/AptaCom" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://rpgv.github.io/" target="_blank" rel="noopener">About me</a>
+        </nav>
     </header>
 
-    <div class="grid-container">
-        <!-- Left Column: Description (20%) -->
-        <div class="description-column">
-            <h2>About Aptamers</h2>
-            <p>Uncovered in 1990, <strong>aptamers are single-stranded nucleic acid molecules (DNA or RNA) that can bind
-                    with high specificity and
-                    affinity</strong> to their target molecules.</p>
-            <p> Aptamers can be applied as a biosensing technology, target drug delivery or as a research tool. </p>
-            <p> <b>AptaCom</b> bridges information from <b>6 different sources</b> into a single databases - reaching
-                over 4000 entries.</p>
+    <main>
+        <section class="hero">
+            <div>
+                <h1>Bridging aptamer information</h1>
+                <div class="prose">
+                    <p><b>AptaCom</b> bridges information from <b>6 different sources</b> into a single database,
+                        reaching over 4000 entries.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-primary" href="aptacom_db_table.html">Browse the database</a>
+                    <a class="btn" href="stats.html">View statistics</a>
+                </div>
+            </div>
 
-        </div>
+            <figure class="viewer">
+                <div id="jsmolApplet"></div>
+                <!-- Sequence of PDB 2M53, coloured by base type -->
+                <ol class="sequence" id="sequence" aria-label="Sequence of the aptamer shown above"></ol>
+                <figcaption>
+                    <span><a href="https://www.rcsb.org/structure/2M53" target="_blank" rel="noopener">PDB 2M53</a>,
+                        a G-rich DNA aptamer that binds VEGF</span>
+                    <span><span class="key purine">Purine</span><span class="key">Pyrimidine</span></span>
+                </figcaption>
+            </figure>
+        </section>
 
-        <!-- Right Column: JSMol Viewer (80%) -->
-        <div class="jsmol-column">
-            <div id="jsmolApplet"></div>
-        </div>
-    </div>
+        <section class="split">
+            <h2>About aptamers</h2>
+            <div class="prose">
+                <p>Uncovered in 1990, <strong>aptamers are single-stranded nucleic acid molecules (DNA or RNA) that can
+                        bind with high specificity and affinity</strong> to their target molecules.</p>
+                <p>Aptamers can be applied as a biosensing technology, for targeted drug delivery or as a research
+                    tool.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>AptaCom, an open aptamer database</span>
+        <a href="https://github.com/rpgv/AptaCom" target="_blank" rel="noopener">Source on GitHub</a>
+    </footer>
+
+    <script src="js/site.js"></script>
 
     <!-- jQuery (required for JSmol) -->
-    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- JSmol Library -->
-    <script type="text/javascript" src="https://chemapps.stolaf.edu/jmol/jsmol/JSmol.min.js"></script>
+    <script src="https://chemapps.stolaf.edu/jmol/jsmol/JSmol.min.js"></script>
 
-    <script type="text/javascript">
-        function toggleMenu() {
-            const menuOverlay = document.getElementById('menuOverlay');
-            const hamburgerIcon = document.querySelector('.hamburger-icon');
-
-            menuOverlay.classList.toggle('active');
-            hamburgerIcon.classList.toggle('active');
-        }
-
-        // Close menu when clicking outside
-        document.addEventListener('click', function (event) {
-            const menuOverlay = document.getElementById('menuOverlay');
-            const hamburgerMenu = document.querySelector('.hamburger-menu');
-
-            if (!hamburgerMenu.contains(event.target) && !menuOverlay.contains(event.target)) {
-                menuOverlay.classList.remove('active');
-                document.querySelector('.hamburger-icon').classList.remove('active');
-            }
-        });
+    <script>
+        document.getElementById('sequence').innerHTML = Array.from('TGTGGGGGTGGACGGGCCGGGTAGA', function (base) {
+            return '<li' + ('AG'.includes(base) ? ' class="purine"' : '') + '>' + base + '</li>';
+        }).join('');
 
         // JSmol Initialization
         var Info = {
             width: "100%",
-            height: "90%",
+            height: "100%",
             debug: false,
             color: "#000000",
             use: "HTML5",
             j2sPath: "https://chemapps.stolaf.edu/jmol/jsmol/j2s",
             serverURL: "https://chemapps.stolaf.edu/jmol/jsmol/php/jsmol.php",
-            script: "load https://files.rcsb.org/download/2M53.pdb; cartoon; spin on; color red;",
+            script: "load https://files.rcsb.org/download/2M53.pdb; cartoon; spin on; color [xFF3131]; zoom 85;",
             disableJ2SLoadMonitor: true,
             disableInitialConsole: true,
         };
 
-        // Initialize JSmol when page loads
-        $(document).ready(function () {
-            $("#jsmolApplet").html(Jmol.getAppletHtml("jsmolApplet", Info));
-        });
+        if (window.Jmol && window.jQuery) {
+            $(function () {
+                $("#jsmolApplet").html(Jmol.getAppletHtml("jsmolApplet", Info));
+            });
+        } else {
+            // The viewer is hosted elsewhere; show a still image if it can't be reached
+            document.getElementById('jsmolApplet').innerHTML =
+                '<img class="viewer-fallback" src="assets/aptamer.png" alt="An aptamer (red) docked to its target protein (blue)">';
+        }
     </script>
 </body>
 
